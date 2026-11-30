@@ -1,0 +1,166 @@
+/* ==================================================
+   VARIÁVEIS — PALETA BASE
+   Todas as cores do site vivem aqui. Não use cores
+   diretamente nos outros arquivos CSS.
+================================================== */
+:root {
+  --palette-navy: #0a1f5c;
+  --palette-navy-deep: #06133a;
+  --palette-white: #ffffff;
+  --palette-black: #000000;
+  --palette-gray-light: #f1f3f8;
+  --palette-gray-line: #d3d8e6;
+  --palette-ink: #1b2238;
+  --palette-blue: #1d4ed8;
+  --palette-blue-dark: #1e3fae;
+  --palette-night: #0b1020;
+  --palette-night-surface: #151d3a;
+  --palette-night-text: #e8ecf8;
+  --palette-night-blue: #7aa2ff;
+  --palette-focus: #ffbf47;
+  --palette-sky: #dceeff;
+  --palette-violet: #7557c8;
+  --palette-teal: #167c80;
+  --palette-orange: #f0a33a;
+  --palette-coral: #df6e65;
+  --palette-shadow-soft: #dce4f2;
+  --palette-shadow-card: #e8edf5;
+
+  --font-scale: 1;
+  --radius: 0.75rem;
+  --space-section: clamp(3.5rem, 8vw, 6rem);
+  --max-width: 68rem;
+}
+
+/* ==================================================
+   VARIÁVEIS — TEMAS (claro, escuro, alto contraste)
+================================================== */
+:root, [data-theme="light"] {
+  --color-bg: var(--palette-white);
+  --color-surface: var(--palette-gray-light);
+  --color-text: var(--palette-ink);
+  --color-heading: var(--palette-navy);
+  --color-border: var(--palette-gray-line);
+  --color-action: var(--palette-blue);
+  --color-action-hover: var(--palette-blue-dark);
+  --color-on-action: var(--palette-white);
+  --color-band: var(--palette-navy);
+  --color-on-band: var(--palette-white);
+  --color-focus: var(--palette-focus);
+}
+[data-theme="dark"] {
+  --color-bg: var(--palette-night);
+  --color-surface: var(--palette-night-surface);
+  --color-text: var(--palette-night-text);
+  --color-heading: var(--palette-white);
+  --color-border: var(--palette-navy);
+  --color-action: var(--palette-night-blue);
+  --color-action-hover: var(--palette-white);
+  --color-on-action: var(--palette-night);
+  --color-band: var(--palette-navy-deep);
+  --color-on-band: var(--palette-white);
+}
+[data-theme="contrast"] {
+  --color-bg: var(--palette-black);
+  --color-surface: var(--palette-black);
+  --color-text: var(--palette-white);
+  --color-heading: var(--palette-focus);
+  --color-border: var(--palette-white);
+  --color-action: var(--palette-focus);
+  --color-action-hover: var(--palette-white);
+  --color-on-action: var(--palette-black);
+  --color-band: var(--palette-black);
+  --color-on-band: var(--palette-white);
+}
+
+/* ==================================================
+   BASE — TIPOGRAFIA E ELEMENTOS GERAIS
+================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: calc(100% * var(--font-scale)); scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  font-size: 1.125rem;
+  line-height: var(--line-height, 1.65);
+  letter-spacing: var(--letter-spacing, 0);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+h1, h2, h3 { color: var(--color-heading); line-height: 1.2; margin: 0 0 0.75rem; font-family: Georgia, "Times New Roman", serif; }
+h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); }
+h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
+h3 { font-size: 1.35rem; }
+p { margin: 0 0 1rem; max-width: 60ch; }
+img { max-width: 100%; height: auto; }
+a { color: var(--color-action); }
+
+/* ==================================================
+   BASE — FOCO VISÍVEL
+================================================== */
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 200;
+  padding: 0.75rem 1.25rem; background: var(--color-action); color: var(--color-on-action);
+  border-radius: var(--radius); font-weight: 600;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ==================================================
+   COMPONENTE — BOTÕES
+================================================== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 3rem; padding: 0.75rem 1.5rem;
+  font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  border: 2px solid var(--color-action); border-radius: var(--radius);
+  transition: background 0.2s, color 0.2s;
+}
+.btn--primary { background: var(--color-action); color: var(--color-on-action); }
+.btn--primary:hover { background: var(--color-action-hover); border-color: var(--color-action-hover); }
+.btn--secondary { background: transparent; color: var(--color-action); }
+.btn--secondary:hover { background: var(--color-action); color: var(--color-on-action); }
+
+/* ==================================================
+   LAYOUT — SEÇÕES
+================================================== */
+.container { width: min(100% - 2.5rem, var(--max-width)); margin-inline: auto; }
+.section { padding-block: var(--space-section); }
+.section--surface { background: var(--color-surface); }
+.section--band { background: var(--color-band); color: var(--color-on-band); }
+.section--band h2, .section--band h3 { color: var(--color-on-band); }
+.section__lead { font-size: 1.25rem; }
+.demo-page {
+  --demo-shadow: 0 0.75rem 2rem var(--palette-shadow-soft);
+  --demo-card-shadow: 0 0.35rem 1rem var(--palette-shadow-card);
+}
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ==================================================
+   AJUSTES DO PAINEL DE ACESSIBILIDADE
+   (aplicados via atributos data-* no <html>)
+================================================== */
+[data-font="readable"] body, [data-font="readable"] h1, [data-font="readable"] h2, [data-font="readable"] h3 {
+  font-family: Verdana, Tahoma, "Trebuchet MS", sans-serif;
+}
+[data-letter="1"] { --letter-spacing: 0.05em; }
+[data-letter="2"] { --letter-spacing: 0.1em; }
+[data-line="1"] { --line-height: 1.9; }
+[data-line="2"] { --line-height: 2.2; }
+[data-targets="large"] .btn, [data-targets="large"] button, [data-targets="large"] .nav__link { min-height: 3.75rem; padding-inline: 1.75rem; }
+[data-motion="reduce"] *, [data-motion="reduce"] *::before, [data-motion="reduce"] *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ==================================================
+   VARIÁVEIS — ESTADOS (sucesso, perigo, varredura)
+================================================== */
+:root { --palette-green: #15803d; --palette-green-light: #4ade80; --palette-red: #b91c1c; }
+:root, [data-theme="light"] { --color-success: var(--palette-green); --color-danger: var(--palette-red); --color-on-danger: var(--palette-white); --color-scan: var(--palette-focus); }
+[data-theme="dark"], [data-theme="contrast"] { --color-success: var(--palette-green-light); }

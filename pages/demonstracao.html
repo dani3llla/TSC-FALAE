@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-profile="padrao">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experimente o FALAÊ | TSC</title>
+  <link rel="icon" href="../assets/images/falabot.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/demo.css">
+</head>
+<body class="demo-page">
+  <a class="skip-link" href="#demo-main">Ir para o conteúdo</a>
+  <header class="demo-top">
+    <a class="demo-top__logo" href="../index.html" aria-label="TSC, voltar ao site"><img src="../assets/logos/tsc-logo.png" alt="TSC"></a>
+    <div class="demo-brand">
+      <strong>FALAÊ</strong>
+      <span>Recurso para um, alcance para todos</span>
+    </div>
+    <label class="demo-top__perfil">Perfil
+      <select id="perfil">
+        <option value="padrao">Padrão</option>
+        <option value="tea">TEA e crianças</option>
+        <option value="senior">Sênior e baixa visão</option>
+        <option value="varredura">Varredura motora</option>
+      </select>
+    </label>
+    <label class="demo-top__aparencia">Cores
+      <select id="demo-theme" aria-label="Modo de cores">
+        <option value="light">Claro</option>
+        <option value="dark">Escuro</option>
+        <option value="contrast">Alto contraste</option>
+      </select>
+    </label>
+    <button class="btn btn--secondary" type="button" id="bot-abrir" aria-expanded="false" aria-controls="bot">Ajuda</button>
+    <button class="sos" type="button" id="sos" data-noscan aria-describedby="sos-dica">SOS: segure 2 s</button>
+    <a class="btn btn--secondary" href="../index.html">Voltar ao site</a>
+  </header>
+  <span class="visually-hidden" id="sos-dica">Mantenha pressionado por dois segundos. Solte para cancelar. Demonstração: nenhuma mensagem é enviada.</span>
+
+  <nav class="demo-nav" aria-label="Módulos do FALAÊ">
+    <button type="button" data-tela="talem">💬 TALÉM</button>
+    <button type="button" data-tela="conecta">👥 CONECTA</button>
+    <button type="button" data-tela="autonomia">📅 AUTONOMIA</button>
+    <button type="button" data-tela="infinito">⚡ INFINITO</button>
+    <button type="button" data-tela="universal">♿ UNIVERSAL</button>
+  </nav>
+
+  <section class="demo-welcome" aria-labelledby="demo-welcome-titulo">
+    <div class="demo-welcome__copy">
+      <span class="demo-welcome__eyebrow">TSC · TECNOLOGIA SOCIAL DE COMUNICAÇÃO</span>
+      <h1 id="demo-welcome-titulo">A tecnologia se adapta à pessoa.</h1>
+      <p>Explore um espaço feito para comunicar, participar e viver com mais autonomia — do seu jeito.</p>
+      <div class="demo-welcome__tags" aria-label="Valores do FALAÊ">
+        <span>Comunicação</span><span>Autonomia</span><span>Inclusão</span>
+      </div>
+    </div>
+    <div class="demo-welcome__art" aria-hidden="true">
+      <span>Oi! Vamos explorar?</span>
+      <img src="../assets/images/falabot.png" alt="">
+    </div>
+  </section>
+
+  <main class="demo-main" id="demo-main">
+    <!-- TALÉM -->
+    <section class="tela" id="tela-talem" hidden>
+      <header class="demo-section-heading">
+        <span class="demo-section-heading__eyebrow">01 · TALÉM</span>
+        <h2>Como você quer se comunicar?</h2>
+        <p>Sua mensagem, do seu jeito. Toque nos cartões para construir uma frase.</p>
+      </header>
+      <div class="frase">
+        <h2 class="frase__titulo">Minha mensagem</h2>
+        <div class="frase__chips" id="frase-chips" aria-live="polite"></div>
+        <div class="frase__acoes">
+          <button class="btn btn--secondary" type="button" id="f-apagar">Apagar último</button>
+          <button class="btn btn--secondary" type="button" id="f-limpar">Limpar</button>
+          <button class="btn btn--primary" type="button" id="f-mostrar">Mostrar à outra pessoa</button>
+        </div>
+      </div>
+      <div class="cats" id="cats" role="group" aria-label="Categorias"></div>
+      <div class="grid" id="cartoes"></div>
+      <details class="demo-grupo" id="editor">
+        <summary>Editar cartões</summary>
+        <form class="demo-form demo-form--linha" id="form-cartao">
+          <label>Texto<input id="c-texto" required maxlength="20"></label>
+          <label>Ícone (emoji)<input id="c-icone" maxlength="4" value="⭐"></label>
+          <button class="btn btn--primary" type="submit">Adicionar à categoria</button>
+        </form>
+        <label><input type="checkbox" id="modo-edicao"> Modo edição: tocar em um cartão o exclui</label>
+        <p class="demo-hint">As alterações ficam salvas neste navegador.</p>
+      </details>
+    </section>
+
+    <!-- CONECTA -->
+    <section class="tela" id="tela-conecta" hidden>
+      <header class="demo-section-heading">
+        <span class="demo-section-heading__eyebrow">02 · CONECTA</span>
+        <h2>Conversa que aproxima.</h2>
+        <p>Compartilhe uma mensagem e deixe a tecnologia apoiar o diálogo.</p>
+      </header>
+      <form class="demo-form" onsubmit="return false">
+        <label>Mensagem<input id="msg" placeholder="Escreva ou use a frase do TALÉM"></label>
+      </form>
+      <div class="frase__acoes">
+        <button class="btn btn--primary" type="button" id="f2f-btn" aria-pressed="false">Frente a frente: ligar</button>
+        <button class="btn btn--secondary" type="button" id="escuta-btn" aria-pressed="false">Iniciar escuta</button>
+      </div>
+      <div class="f2f" id="f2f"><div class="f2f__lado f2f__lado--outro" id="f2f-outro"></div><div class="f2f__lado" id="f2f-eu"></div></div>
+      <h2>Legenda ao vivo</h2>
+      <div class="legenda" id="legenda" aria-live="polite">A fala reconhecida aparece aqui.</div>
+      <p class="demo-hint" id="escuta-status">O microfone só é usado depois que você tocar em "Iniciar escuta".</p>
+    </section>
+
+    <!-- AUTONOMIA -->
+    <section class="tela" id="tela-autonomia" hidden>
+      <header class="demo-section-heading">
+        <span class="demo-section-heading__eyebrow">03 · AUTONOMIA</span>
+        <h2>Minha rotina, no meu ritmo.</h2>
+        <p>Organize o dia em pequenas etapas e acompanhe cada conquista.</p>
+      </header>
+      <form class="demo-form demo-form--linha" id="form-tarefa">
+        <label>Atividade<input id="t-texto" required maxlength="40"></label>
+        <label>Hora<input id="t-hora" type="time" value="08:00"></label>
+        <label>Período<select id="t-periodo"><option value="manha">Manhã</option><option value="tarde">Tarde</option><option value="noite">Noite</option></select></label>
+        <button class="btn btn--primary" type="submit">Adicionar</button>
+      </form>
+      <div class="agenda" id="agenda"></div>
+    </section>
+
+    <!-- INFINITO -->
+    <section class="tela" id="tela-infinito" hidden>
+      <header class="demo-section-heading">
+        <span class="demo-section-heading__eyebrow">04 · INFINITO</span>
+        <h2>Cuidado e segurança por perto.</h2>
+        <p>Conheça recursos demonstrativos de energia e apoio em situações de emergência.</p>
+      </header>
+      <div class="energia">
+        <p class="demo-hint"><strong>Dados demonstrativos.</strong> Não há sensores reais neste protótipo.</p>
+        <p>Autonomia estimada</p>
+        <div class="energia__valor">18 h</div>
+        <div class="barra" role="img" aria-label="Bateria simulada em 76 por cento"><span style="width:76%"></span></div>
+        <details class="demo-grupo"><summary>Ver fontes de captação (simulado)</summary>
+          <ul><li>Solar: 40%</li><li>Cinética: 35%</li><li>Térmica: 25%</li></ul>
+        </details>
+      </div>
+      <h2 class="demo-grupo">Carteira médica de emergência</h2>
+      <p>Mantenha preenchida. Ela aparece quando o SOS é acionado.</p>
+      <button class="btn btn--secondary" type="button" id="abrir-ficha">Editar ficha médica</button>
+    </section>
+
+    <!-- UNIVERSAL -->
+    <section class="tela" id="tela-universal" hidden>
+      <header class="demo-section-heading">
+        <span class="demo-section-heading__eyebrow">05 · UNIVERSAL</span>
+        <h2>Seu jeito de usar importa.</h2>
+        <p>Ajuste a experiência às suas preferências. O modo de cores é independente do perfil.</p>
+      </header>
+      <div class="demo-form">
+        <label>Cores da interface<select id="u-theme"><option value="light">Claro</option><option value="dark">Escuro</option><option value="contrast">Alto contraste</option></select></label>
+        <label>Tamanho do texto<input type="range" id="u-scale" min="0.9" max="1.6" step="0.05"></label>
+        <label>Espaço entre linhas<input type="range" id="u-spacing" min="1.4" max="2.4" step="0.1"></label>
+        <label>Tamanho dos cartões<input type="range" id="u-card" min="7" max="14" step="1"></label>
+        <label><span><input type="checkbox" id="u-motion"> Menos animações</span></label>
+        <label>Atraso de toque (anti-tremor): <output id="o-delay"></output> ms<input type="range" id="u-delay" min="0" max="1500" step="100"></label>
+        <label><span><input type="checkbox" id="u-scan"> Varredura automática</span></label>
+        <label>Tempo em cada item (s)<input type="range" id="u-speed" min="0.5" max="4" step="0.5"></label>
+        <button class="btn btn--secondary" type="button" id="u-reset">Restaurar padrão</button>
+      </div>
+    </section>
+  </main>
+
+  <p class="aviso" id="aviso" role="status"></p>
+  <div class="scan-bar" data-noscan><button class="btn btn--primary" type="button" id="scan-pausa">Pausar varredura</button></div>
+
+  <aside class="bot" id="bot" hidden aria-label="Ajuda do FALABOT">
+    <div class="bot__topo"><img src="../assets/images/falabot.png" alt=""><strong>FALABOT</strong><button class="btn btn--secondary bot__fechar" type="button" id="bot-fechar">Fechar</button></div>
+    <p class="bot__resp" id="bot-resp" aria-live="polite">Olá! Eu sou o FALABOT. Estou aqui para apoiar sua comunicação.</p>
+    <button class="btn btn--secondary bot__ouvir" type="button" id="bot-ouvir">🔊 Ouvir FALABOT</button>
+    <div class="bot__perguntas" id="bot-perguntas"></div>
+  </aside>
+  <button class="bot__launcher" type="button" id="bot-mascote" aria-label="FALABOT: abrir o assistente e ouvir sua apresentação" aria-expanded="false" aria-controls="bot">
+    <img src="../assets/images/falabot.png" alt="">
+    <span>FALABOT</span>
+  </button>
+
+  <dialog class="sos-dlg" id="dlg-sos" aria-labelledby="sos-titulo">
+    <p class="sos-dlg__alerta" id="sos-titulo">SOS ATIVADO (demonstração)</p>
+    <p class="demo-hint">Nenhuma mensagem ou ligação foi enviada. Este é apenas o fluxo local.</p>
+    <form class="demo-form" method="dialog" id="form-ficha">
+      <label>Nome<input id="m-nome"></label>
+      <label>Tipo sanguíneo<input id="m-sangue"></label>
+      <label>Alergias<input id="m-alergias"></label>
+      <label>Medicações<input id="m-med"></label>
+      <label>Contato de emergência<input id="m-contato"></label>
+      <label>Outras informações<textarea id="m-info" rows="2"></textarea></label>
+      <button class="btn btn--primary" value="salvar">Salvar e fechar</button>
+    </form>
+  </dialog>
+
+  <script src="../js/demo-core.js" defer></script>
+  <script src="../js/demo-talem.js" defer></script>
+  <script src="../js/demo-conecta.js" defer></script>
+  <script src="../js/demo-autonomia.js" defer></script>
+  <script src="../js/demo-infinito.js" defer></script>
+</body>
+</html>

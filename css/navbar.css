@@ -1,0 +1,37 @@
+/* ==================================================
+   NAVBAR — ESTRUTURA
+================================================== */
+.navbar { position: sticky; top: 0; z-index: 100; background: var(--color-bg); border-bottom: 1px solid var(--color-border); }
+.navbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
+
+/* ==================================================
+   NAVBAR — LOGO
+================================================== */
+.navbar__logo img { display: block; height: 3rem; width: auto; }
+
+/* ==================================================
+   NAVBAR — LINKS
+================================================== */
+.nav { display: flex; align-items: center; gap: 0.25rem; }
+.nav__link {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 0.9rem;
+  color: var(--color-text); text-decoration: none; font-weight: 600; border-radius: var(--radius);
+}
+.nav__link:hover { background: var(--color-surface); color: var(--color-heading); }
+.navbar__actions { display: flex; align-items: center; gap: 0.5rem; }
+.navbar__toggle { display: none; }
+
+/* ==================================================
+   NAVBAR — RESPONSIVIDADE
+================================================== */
+@media (max-width: 62rem) {
+  .navbar__toggle { display: inline-flex; }
+  .nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; padding: 1rem 1.25rem 1.5rem;
+    background: var(--color-bg); border-bottom: 1px solid var(--color-border);
+  }
+  .nav[data-open="true"] { display: flex; }
+  .nav__link { min-height: 3.25rem; font-size: 1.15rem; }
+}
+.nav__link[aria-current="page"] { background: var(--color-surface); color: var(--color-heading); }

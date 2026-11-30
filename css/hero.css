@@ -1,0 +1,27 @@
+/* ==================================================
+   HERO — ESTRUTURA
+================================================== */
+.hero { padding-block: clamp(2.5rem, 7vw, 5rem); }
+.hero__inner { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2rem; align-items: center; }
+
+/* ==================================================
+   HERO — TEXTO E BOTÕES
+================================================== */
+.hero__text p { font-size: 1.25rem; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+/* ==================================================
+   HERO — IMAGEM
+================================================== */
+.hero__art { display: flex; justify-content: center; }
+.hero__art img { width: min(100%, 22rem); max-height: 30rem; object-fit: contain; }
+
+/* ==================================================
+   HERO — RESPONSIVIDADE
+================================================== */
+@media (max-width: 52rem) {
+  .hero__inner { grid-template-columns: 1fr; }
+  .hero__art { order: -1; }
+  .hero__art img { max-height: 16rem; }
+  .hero__actions .btn { flex: 1 1 100%; }
+}
